@@ -1,11 +1,10 @@
 from flask import Flask, render_template, request, redirect, session
 from werkzeug.security import generate_password_hash, check_password_hash
-from database import get_connection
+from database import get_connection , init_db
 from datetime import date, timedelta
-
 app = Flask(__name__)
 app.secret_key = 'change-this-to-something-random'
-
+init_db()
 def calculate_streak(habit_id, cursor):
     cursor.execute('SELECT date FROM checkins WHERE habit_id = ? ORDER BY date DESC', (habit_id,))
     dates_set = set(row[0] for row in cursor.fetchall())
