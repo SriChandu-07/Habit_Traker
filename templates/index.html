@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Habit Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>My Habits</h1>
+    <div class="welcome-banner">
+        Welcome, {{ username }}! <a href="/logout">Logout</a>
+    </div>
+
+    <form action="/add" method="POST">
+        <input type="text" name="habit_name" placeholder="Enter a habit" required>
+        <button type="submit">Add Habit</button>
+    </form>
+
+    <ul>
+        {% for habit in habits %}
+            <li>
+                <span>{{ habit[1] }} <br>
+                    🔥 Current: {{ habit[2] }} days <br>
+                    🏆 Longest: {{ habit[3] }} days</span>
+                <form action="/checkin/{{ habit[0] }}" method="POST" style="display:inline;">
+                    <button type="submit">Check in today</button>
+                </form>
+                <a href="/habit/{{ habit[0] }}/calendar">📅 View Calendar</a>
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

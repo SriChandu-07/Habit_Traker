@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ habit[2] }} - Calendar</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>{{ habit[2] }}</h1>
+    <p><a href="/">← Back to habits</a></p>
+
+    <h2>{{ month_name }} {{ year }}</h2>
+
+    <table border="1" cellpadding="10" style="border-collapse: collapse; width: 100%;">
+        <tr>
+            <th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th>
+        </tr>
+        {% for week in month_days %}
+        <tr>
+            {% for day in week %}
+                {% if day == 0 %}
+                    <td></td>
+                {% else %}
+                    {% set day_str = "%04d-%02d-%02d" % (year, month, day) %}
+                    <td style="text-align: center; {% if day_str in checked_dates %}background-color: #4CAF50; color: white;{% endif %} {% if day_str == today %}border: 2px solid blue;{% endif %}">
+                        {{ day }}
+                        <form action="/habit/{{ habit[0] }}/toggle/{{ day_str }}" method="POST">
+                            <button type="submit" style="font-size: 10px;">
+                                {% if day_str in checked_dates %}✓{% else %}mark{% endif %}
+                            </button>
+                        </form>
+                    </td>
+                {% endif %}
+            {% endfor %}
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
